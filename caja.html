@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Caja Musical Victoriana</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    #4a2d18 0%,
+    #24140a 45%,
+    #080503 100%);
+
+    font-family:Georgia, serif;
+}
+
+/* Partículas flotantes */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background-image:
+    radial-gradient(
+        circle,
+        rgba(255,220,120,.25) 1px,
+        transparent 1px
+    );
+
+    background-size:80px 80px;
+
+    animation:dust 25s linear infinite;
+
+    pointer-events:none;
+}
+
+@keyframes dust{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-80px);
+    }
+}
+
+h1{
+    color:#d4af37;
+
+    margin-bottom:40px;
+
+    letter-spacing:4px;
+
+    text-shadow:
+        0 0 10px gold,
+        0 0 30px rgba(255,215,0,.4);
+}
+
+/* CONTENEDOR */
+
+.music-box-container{
+    position:relative;
+    width:450px;
+    height:550px;
+    perspective:2000px;
+}
+
+/* RESPLANDOR */
+
+.glow{
+    position:absolute;
+
+    width:260px;
+    height:260px;
+
+    left:50%;
+    bottom:150px;
+
+    transform:translateX(-50%);
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,240,180,.95),
+        rgba(255,210,120,.3),
+        transparent 70%
+    );
+
+    filter:blur(25px);
+
+    opacity:0;
+
+    transition:1s;
+}
+
+.music-box-container.open .glow{
+    opacity:1;
+}
+
+/* BAILARINA */
+
+.ballerina-wrapper{
+    position:absolute;
+
+    left:50%;
+    bottom:170px;
+
+    transform:
+        translateX(-50%)
+        scale(0);
+
+    opacity:0;
+
+    transition:1s;
+
+    z-index:5;
+}
+
+.music-box-container.open .ballerina-wrapper{
+    transform:
+        translateX(-50%)
+        scale(1);
+
+    opacity:1;
+}
+
+.ballerina{
+    width:150px;
+
+    animation:
+        spinBallerina 7s linear infinite;
+}
+
+.ballerina img{
+    width:100%;
+    display:block;
+
+    filter:
+        drop-shadow(0 0 20px rgba(255,220,120,.9))
+        drop-shadow(0 0 40px rgba(255,200,80,.4));
+}
+
+@keyframes spinBallerina{
+    from{
+        transform:rotateY(0deg);
+    }
+
+    to{
+        transform:rotateY(360deg);
+    }
+}
+
+/* PEDESTAL */
+
+.pedestal{
+    width:95px;
+    height:22px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        #f0d47a,
+        #a36b18
+    );
+
+    box-shadow:
+        0 0 15px rgba(255,215,0,.5),
+        inset 0 0 8px rgba(255,255,255,.3);
+}
+
+/* CAJA */
+
+.box{
+    position:absolute;
+
+    left:50%;
+    bottom:0;
+
+    transform:translateX(-50%);
+
+    width:300px;
+    height:180px;
+
+    cursor:pointer;
+
+    background:
+    linear-gradient(
+        145deg,
+        #8a552b,
+        #5a3114
+    );
+
+    border:6px solid #2b1608;
+    border-radius:8px;
+
+    box-shadow:
+        0 35px 70px rgba(0,0,0,.8),
+        inset 0 0 25px rgba(0,0,0,.6),
+        inset 0 2px 5px rgba(255,255,255,.1);
+
+    overflow:hidden;
+}
+
+/* Vetas de madera */
+
+.box::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,.03) 0px,
+        rgba(255,255,255,.03) 3px,
+        transparent 3px,
+        transparent 18px
+    );
+}
+
+/* TAPA */
+
+.lid{
+    position:absolute;
+
+    width:310px;
+    height:45px;
+
+    top:-40px;
+    left:-5px;
+
+    background:
+    linear-gradient(
+        145deg,
+        #9c6636,
+        #603717
+    );
+
+    border:6px solid #2b1608;
+
+    border-radius:8px 8px 0 0;
+
+    transform-origin:bottom center;
+
+    transition:
+        transform 1.2s cubic-bezier(.4,0,.2,1);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.4);
+}
+
+.music-box-container.open .lid{
+    transform:
+        rotateX(-130deg);
+}
+
+/* ESQUINAS */
+
+.corner{
+    position:absolute;
+
+    width:24px;
+    height:24px;
+
+    border:3px solid #d4af37;
+}
+
+.tl{
+    top:0;
+    left:0;
+
+    border-right:none;
+    border-bottom:none;
+}
+
+.tr{
+    top:0;
+    right:0;
+
+    border-left:none;
+    border-bottom:none;
+}
+
+.bl{
+    bottom:0;
+    left:0;
+
+    border-right:none;
+    border-top:none;
+}
+
+.br{
+    bottom:0;
+    right:0;
+
+    border-left:none;
+    border-top:none;
+}
+
+/* CERRADURA */
+
+.lock{
+    position:absolute;
+
+    width:28px;
+    height:35px;
+
+    left:50%;
+    top:28px;
+
+    transform:translateX(-50%);
+
+    background:
+    linear-gradient(
+        180deg,
+        #f0d47a,
+        #b8860b
+    );
+
+    border-radius:5px;
+
+    box-shadow:
+        0 0 10px rgba(255,215,0,.5);
+}
+
+.lock::before{
+    content:"";
+
+    position:absolute;
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:#3a220f;
+
+    left:50%;
+    top:12px;
+
+    transform:translateX(-50%);
+}
+
+/* TEXTO */
+
+.instructions{
+    margin-top:35px;
+
+    color:#d8bc76;
+
+    font-style:italic;
+
+    letter-spacing:1px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Caja Musical</h1>
+
+<div class="music-box-container" id="musicBox">
+
+    <div class="glow"></div>
+
+    <div class="ballerina-wrapper">
+
+        <div class="ballerina">
+            <img src="ballerina.png" alt="Bailarina">
+        </div>
+
+        <div class="pedestal"></div>
+
+    </div>
+
+    <div class="box" onclick="toggleMusicBox()">
+
+        <div class="lid"></div>
+
+        <div class="lock"></div>
+
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+    </div>
+
+</div>
+
+<p class="instructions">
+Haz clic en la caja para abrirla
+</p>
+
+<audio id="musicTrack" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const musicBox =
+document.getElementById("musicBox");
+
+const music =
+document.getElementById("musicTrack");
+
+function toggleMusicBox(){
+
+    musicBox.classList.toggle("open");
+
+    if(musicBox.classList.contains("open")){
+
+        music.play().catch(error=>{
+            console.log(error);
+        });
+
+    }else{
+
+        music.pause();
+    }
+}
+
+</script>
+
+</body>
+</html>
